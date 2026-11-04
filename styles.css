@@ -1819,3 +1819,68 @@ svg {
   font-weight: 700;
   word-break: break-all;
 }
+
+.qr-visual svg{width:100%;height:auto;background:#fff;stroke:none}
+.qr-real{max-width:200px;margin:12px 0;padding:8px;background:#fff;border-radius:12px}
+.qr-real svg{width:100%;height:auto;stroke:none}
+.login-hint{color:#b3261e;font-size:.9rem;min-height:1.2em;margin:4px 0}
+
+/* ===== Responsivo celular: navegação fixa embaixo, sem empurrar o conteúdo ===== */
+html, body { overflow-x: hidden; }
+img { max-width: 100%; }
+
+@media (max-width: 720px) {
+  .sidebar {
+    position: fixed; inset: auto 0 0 0; width: 100%; height: 64px; min-height: 0;
+    flex-direction: row; align-items: stretch; z-index: 40;
+  }
+  .sidebar-brand, .sidebar-user { display: none; }
+  .sidebar-nav { flex: 1; display: flex; gap: 4px; padding: 6px; overflow-x: auto; }
+  .nav-item {
+    flex: 0 0 auto; min-width: 70px; flex-direction: column; justify-content: center;
+    gap: 2px; padding: 4px 8px; font-size: .68rem; white-space: nowrap; text-align: center;
+  }
+  .nav-item svg { width: 20px; height: 20px; }
+  .sidebar-footer { display: flex; padding: 6px; border-top: 0; }
+  .sidebar-footer .nav-item:not(#logoutButton) { display: none; }
+  .main-content { margin-left: 0; padding-bottom: 80px; }
+  .topbar { position: static; }
+  .toast { left: 12px; right: 12px; bottom: 76px; }
+  .modal { padding: 10px; }
+  .qr-real { max-width: 100%; }
+}
+
+#returnedPanel,#historyPanel{margin:16px 0}
+#returnedPanel .btn{margin-left:8px}
+
+/* ===== UX: contraste, avisos, filtros e favoritos ===== */
+:root { --muted: #565b4e; }
+.btn-warning { background: #fff3d6; color: #8a5a00; border: 1px solid #e0b45a; }
+.btn-warning:hover { background: #ffe7b0; }
+.badge.warn { background: #fff0cc; color: #8a5a00; }
+.badge.danger { background: #f8dcd8; color: #8c2f25; }
+#clientBadges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.client-filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 12px 0; }
+.client-filters label { display: grid; gap: 4px; font-size: .9rem; }
+.client-fav-toggle { display: flex !important; align-items: center; gap: 6px; }
+.fav-btn { border: 0; background: transparent; font-size: 1.4rem; line-height: 1; cursor: pointer; color: #a24035; }
+@media (max-width: 720px) { html { font-size: 106%; } .badge, small { font-size: .82rem; } }
+
+/* ===== Celular: tela do cliente em coluna, botões lado a lado e QR com tamanho fixo ===== */
+.qr-visual svg { width: 72px; height: 72px; }
+
+@media (max-width: 720px) {
+  .client-view { flex-direction: column; align-items: stretch; padding: 12px; }
+  .client-shell { width: 100%; }
+  .client-top-actions {
+    position: static; width: 100%; padding: 0 0 12px;
+    display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px;
+  }
+  .client-back-button {
+    width: 100%; justify-content: center; text-align: center;
+    padding: 10px 8px; font-size: .88rem;
+  }
+  .qr-card-main { grid-template-columns: 84px 1fr; align-items: center; }
+  .qr-visual { width: 84px; height: 84px; }
+  .qr-visual svg { width: 72px; height: 72px; }
+}

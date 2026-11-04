@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Ilustração de purê de batata-doce">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4e9d8"/><stop offset="1" stop-color="#e9d0aa"/></linearGradient></defs>
+<rect width="800" height="600" fill="url(#bg)"/>
+<ellipse cx="400" cy="500" rx="270" ry="36" fill="#000" opacity=".12"/>
+<path d="M150 290H650C650 420 560 500 400 500C240 500 150 420 150 290Z" fill="#f2efe6"/>
+<path d="M150 290H650C650 305 648 318 645 330H155C152 318 150 305 150 290Z" fill="#d9d3c3"/>
+<ellipse cx="400" cy="290" rx="250" ry="52" fill="#e88a2d"/>
+<path d="M240 285C300 250 360 300 420 270C480 245 540 290 570 280" stroke="#f2b25f" stroke-width="12" stroke-linecap="round" fill="none"/>
+<path d="M330 215c-25-30 25-45 0-80M410 200c-25-30 25-45 0-80M490 215c-25-30 25-45 0-80" stroke="#b9a98f" stroke-width="10" stroke-linecap="round" fill="none" opacity=".6"/>
+<g fill="#4f7a3a"><ellipse cx="420" cy="283" rx="22" ry="9" transform="rotate(-20 420 283)"/><ellipse cx="450" cy="288" rx="22" ry="9" transform="rotate(25 450 288)"/></g>
+</svg>

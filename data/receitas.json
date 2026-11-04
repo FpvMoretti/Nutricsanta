@@ -1,0 +1,24 @@
+[
+  {
+    "id": 101,
+    "foodId": 1,
+    "title": "Bolo simples de banana",
+    "difficulty": "Fácil",
+    "prepTime": "30 min",
+    "portions": "10",
+    "photo": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80",
+    "ingredients": "Banana madura, ovos, aveia em flocos, canela e fermento químico.",
+    "preparation": "Amasse as bananas, misture os ingredientes e asse em forno médio até dourar."
+  },
+  {
+    "id": 102,
+    "foodId": 2,
+    "title": "Purê assado de batata-doce",
+    "difficulty": "Médio",
+    "prepTime": "30 min",
+    "portions": "15",
+    "photo": "images/pure-batata-doce.svg",
+    "ingredients": "Batata-doce cozida, azeite, sal, alho e cheiro-verde.",
+    "preparation": "Amasse a batata-doce, tempere, leve ao forno por alguns minutos e sirva ainda quente."
+  }
+]

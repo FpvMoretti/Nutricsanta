@@ -1,0 +1,47 @@
+[
+  {
+    "id": 201,
+    "type": "product",
+    "status": "Pendente de Aprovação",
+    "author": "Aluno Demo",
+    "createdAt": "26/10/2026",
+    "title": "Laranja pera",
+    "payload": {
+      "name": "Laranja pera",
+      "category": "Frutas",
+      "origin": "tree",
+      "weight": "100g",
+      "photo": "https://images.unsplash.com/photo-1580052614034-c55d20bfee3b?auto=format&fit=crop&w=900&q=80",
+      "description": "Fruta cítrica rica em vitamina C, usada para consumo direto e preparo de sucos.",
+      "calories": "47 kcal",
+      "carbs": "11,8g",
+      "protein": "0,9g",
+      "fat": "0,1g",
+      "fiber": "2,4g",
+      "potassium": "181mg",
+      "iron": "0,1mg",
+      "water": "86%",
+      "sodium": "0mg",
+      "vitaminA": "11mcg",
+      "vitaminC": "53mg"
+    }
+  },
+  {
+    "id": 202,
+    "type": "recipe",
+    "status": "Pendente de Aprovação",
+    "author": "Aluno Demo",
+    "createdAt": "26/10/2026",
+    "title": "Creme de batata doce",
+    "payload": {
+      "foodId": 2,
+      "title": "Creme de batata doce",
+      "difficulty": "Fácil",
+      "prepTime": "20 min",
+      "portions": "10",
+      "photo": "",
+      "ingredients": "Batata doce cozida, leite, sal e cheiro verde. Qnd desejar, adicione azeite.",
+      "preparation": "Amasse a batata doce, misture tudo e mexa ate formar um creme homogêneo."
+    }
+  }
+]

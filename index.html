@@ -11,6 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
+  <script src="db.js" defer></script>
+  <script src="vendor/qrcode.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 
@@ -128,46 +130,19 @@
       </div>
 
       <form id="loginForm" class="login-form" novalidate>
-        <span class="section-label">Selecione seu perfil</span>
-
-        <div class="login-roles">
-          <button type="button" class="role-card selected" data-login-role="student">
-            <span class="role-icon">
-              <svg><use href="#i-user"></use></svg>
-            </span>
-            <strong>Aluno</strong>
-            <small>Cadastra produtos e receitas básicas.</small>
-          </button>
-
-          <button type="button" class="role-card" data-login-role="teacher">
-            <span class="role-icon">
-              <svg><use href="#i-clipboard"></use></svg>
-            </span>
-            <strong>Professor</strong>
-            <small>Revisa textos, receitas e dados nutricionais.</small>
-          </button>
-
-          <button type="button" class="role-card" data-login-role="sonda">
-            <span class="role-icon">
-              <svg><use href="#i-store"></use></svg>
-            </span>
-            <strong>Responsável Sonda</strong>
-            <small>Complementa rastreabilidade e dados de mercado.</small>
-          </button>
-        </div>
-
         <div class="login-fields">
           <label class="field">
             <span>E-mail institucional</span>
-            <input type="email" value="demo@nutrisanta.com" />
+            <input id="loginEmail" type="email" autocomplete="username" required />
           </label>
 
           <label class="field">
             <span>Senha</span>
-            <input type="password" value="demo1234" />
+            <input id="loginPassword" type="password" autocomplete="current-password" required />
           </label>
         </div>
 
+        <p id="loginError" class="login-hint" role="alert"></p>
         <button type="submit" class="btn btn-primary btn-full">
           Entrar na plataforma
         </button>
@@ -252,6 +227,12 @@
       </nav>
 
       <div class="sidebar-footer">
+
+        <button type="button" id="resetDbButton" class="nav-item" data-only="admin">
+          <svg><use href="#i-upload"></use></svg>
+          <span>Restaurar dados originais</span>
+        </button>
+
         <button type="button" id="logoutButton" class="nav-item danger">
           <svg><use href="#i-logout"></use></svg>
           <span>Sair</span>
@@ -405,6 +386,8 @@
                 <span>Descrição</span>
                 <textarea name="description" placeholder="Descreva características, uso alimentar e observações relevantes."></textarea>
               </label>
+              <label class="field"><span>Fonte dos dados nutricionais</span><input name="source" type="text" placeholder="Ex: TACO, 4ª edição" /></label>
+              <label class="field"><span>Alérgenos / avisos</span><input name="allergens" type="text" placeholder="Ex: Não contém alérgenos conhecidos" /></label>
             </div>
 
             <div class="form-section">
@@ -585,6 +568,11 @@
               <label class="field span-2">
                 <span>Modo de preparo</span>
                 <textarea name="preparation" placeholder="Descreva o passo a passo com linguagem clara."></textarea>
+              </label>
+
+              <label class="field span-2">
+                <span>Alérgenos / avisos</span>
+                <input name="allergens" type="text" placeholder="Ex: Contém ovos e glúten" />
               </label>
             </div>
 
@@ -798,9 +786,7 @@
         <div class="page-heading compact-heading">
           <span class="eyebrow">QR Code NutriSanta</span>
           <h1>QR Codes por categoria</h1>
-          <p>
-            O cliente acessa somente esta área externa. No GitHub Pages, o QR Code deve apontar para cliente.html?produto=ID, sem abrir login, dashboard ou abas internas.
-          </p>
+          <p>Escaneou o QR Code? Aqui você descobre de onde vem seu alimento, seus valores nutricionais, a validade e receitas. Escolha uma categoria abaixo.</p>
         </div>
 
         <nav class="client-category-tabs" aria-label="Categorias de alimentos no mercado">
@@ -819,6 +805,13 @@
             <span data-client-category-count>0 itens</span>
           </button>
         </nav>
+
+        <div class="client-filters">
+          <label>Origem
+            <select id="clientOriginFilter" class="form-select"><option value="all">Todas as origens</option></select>
+          </label>
+          <label class="client-fav-toggle"><input id="clientFavOnly" type="checkbox" /> Só meus favoritos ♥</label>
+        </div>
 
         <div id="clientProductList" class="client-product-grid"></div>
       </section>
@@ -847,6 +840,7 @@
         <section id="clientInfoPanel" class="client-panel active">
           <div id="clientNutrition" class="nutrition-grid"></div>
           <div id="clientTraceability" class="trace-card"></div>
+          <div id="clientExtra"></div>
         </section>
 
         <section id="clientRecipesPanel" class="client-panel">
@@ -873,6 +867,62 @@
       </header>
 
       <form id="editForm" class="modal-body" novalidate></form>
+    </section>
+  </div>
+
+  <!-- MODAL DE DETALHES (SOMENTE LEITURA) -->
+  <div id="viewModal" class="modal hidden">
+    <div class="modal-backdrop" data-close-modal></div>
+
+    <section class="modal-card" style="max-width:640px">
+      <header class="modal-header">
+        <div>
+          <span class="eyebrow">Conteúdo enviado pelo aluno</span>
+          <h2 id="viewModalTitle">Detalhes do envio</h2>
+        </div>
+
+        <button type="button" class="icon-button" data-close-modal>×</button>
+      </header>
+
+      <div class="modal-body">
+        <div id="viewModalBody"></div>
+
+        <div class="review-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal>Fechar</button>
+          <button type="button" class="btn btn-warning" data-view-action="return">Devolver</button>
+          <button type="button" class="btn btn-primary" data-view-action="approve">Aprovar</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL DE DEVOLUÇÃO -->
+  <div id="returnModal" class="modal hidden">
+    <div class="modal-backdrop" data-close-modal></div>
+
+    <section class="modal-card" style="max-width:560px">
+      <header class="modal-header">
+        <div>
+          <span class="eyebrow">Devolver ao aluno</span>
+          <h2 id="returnModalTitle">Devolver envio</h2>
+        </div>
+
+        <button type="button" class="icon-button" data-close-modal>×</button>
+      </header>
+
+      <div class="modal-body">
+        <label class="field span-2">
+          <span>Motivo da devolução (o aluno vai ver)</span>
+          <textarea id="returnReason" rows="5" maxlength="500" placeholder="Explique o que precisa ser corrigido."></textarea>
+        </label>
+
+        <p id="returnError" class="login-hint" role="alert"></p>
+
+        <div class="review-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal>Cancelar</button>
+          <button type="button" class="btn btn-primary" data-confirm-return>Devolver ao aluno</button>
+        </div>
+      </div>
     </section>
   </div>
 

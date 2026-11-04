@@ -26,170 +26,78 @@ const state = {
   traceabilityMode: "add",
   editingSubmissionId: null,
 
-  products: [
-    {
-      id: 1,
-      name: "Banana prata",
-      category: "Frutas",
-      origin: "tree",
-      weight: "100g",
-      photo: "https://images.unsplash.com/photo-1603833665858-e61d17a86224?auto=format&fit=crop&w=900&q=80",
-      description: "Fruta de árvore, rica em carboidratos e indicada para lanches rápidos e preparações simples.",
-      calories: "92 kcal",
-      carbs: "23,6g",
-      protein: "1,1g",
-      fat: "0,3g",
-      fiber: "2,6g",
-      potassium: "358mg",
-      iron: "0,3mg",
-      water: "74%",
-      sodium: "1mg",
-      vitaminA: "3mcg",
-      vitaminC: "8,7mg",
-      batch: "LT-2026-001",
-      supplier: "Fazenda Vale Verde",
-      validity: "2026-07-15",
-      marketOrigin: "Registro - SP",
-      traceCode: "NS-BAN-001",
-      receivedAt: "2026-06-20",
-      mapsQuery: "Fazenda Vale Verde Registro SP",
-      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Fazenda%20Vale%20Verde%20Registro%20SP"
-    },
-    {
-      id: 2,
-      name: "Batata-doce",
-      category: "Raízes",
-      origin: "earth",
-      weight: "100g",
-      photo: "https://images.unsplash.com/photo-1596097635121-14b63b7a0c19?auto=format&fit=crop&w=900&q=80",
-      description: "Raiz de sabor adocicado, fonte de carboidratos complexos e muito usada em refeições equilibradas.",
-      calories: "86 kcal",
-      carbs: "20,1g",
-      protein: "1,6g",
-      fat: "0,1g",
-      fiber: "3,0g",
-      potassium: "337mg",
-      iron: "0,6mg",
-      water: "77%",
-      sodium: "55mg",
-      vitaminA: "709mcg",
-      vitaminC: "2,4mg",
-      batch: "",
-      supplier: "",
-      validity: "",
-      marketOrigin: "",
-      traceCode: "",
-      receivedAt: "",
-      mapsQuery: "",
-      mapsUrl: ""
-    },
-    {
-      id: 3,
-      name: "Brócolis ninja",
-      category: "Hortaliças",
-      origin: "leaf",
-      weight: "100g",
-      photo: "https://images.unsplash.com/photo-1584270354949-c26b0d5b4a0c?auto=format&fit=crop&w=900&q=80",
-      description: "Hortaliça rica em fibras, minerais e vitamina C, indicada para preparações cozidas ou refogadas.",
-      calories: "34 kcal",
-      carbs: "6,6g",
-      protein: "3,6g",
-      fat: "0,4g",
-      fiber: "2,6g",
-      potassium: "316mg",
-      iron: "0,7mg",
-      water: "89%",
-      sodium: "33mg",
-      vitaminA: "31mcg",
-      vitaminC: "89mg",
-      batch: "",
-      supplier: "",
-      validity: "",
-      marketOrigin: "",
-      traceCode: "",
-      receivedAt: "",
-      mapsQuery: "",
-      mapsUrl: ""
-    }
-  ],
-
-  recipes: [
-    {
-      id: 101,
-      foodId: 1,
-      title: "Bolo simples de banana",
-      difficulty: "Fácil",
-      prepTime: "30 min",
-      portions: "10",
-      photo: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80",
-      ingredients: "Banana madura, ovos, aveia em flocos, canela e fermento químico.",
-      preparation: "Amasse as bananas, misture os ingredientes e asse em forno médio até dourar."
-    },
-    {
-      id: 102,
-      foodId: 2,
-      title: "Purê assado de batata-doce",
-      difficulty: "Médio",
-      prepTime: "30 min",
-      portions: "15",
-      photo: "https://images.unsplash.com/photo-1596097635121-14b63b7a0c19?auto=format&fit=crop&w=900&q=80",
-      ingredients: "Batata-doce cozida, azeite, sal, alho e cheiro-verde.",
-      preparation: "Amasse a batata-doce, tempere, leve ao forno por alguns minutos e sirva ainda quente."
-    }
-  ],
-
-  submissions: [
-    {
-      id: 201,
-      type: "product",
-      status: "Pendente de Aprovação",
-      author: "Aluno Demo",
-      createdAt: getToday(),
-      title: "Laranja pera",
-      payload: {
-        name: "Laranja pera",
-        category: "Frutas",
-        origin: "tree",
-        weight: "100g",
-        photo: "https://images.unsplash.com/photo-1580052614034-c55d20bfee3b?auto=format&fit=crop&w=900&q=80",
-        description: "Fruta cítrica rica em vitamina C, usada para consumo direto e preparo de sucos.",
-        calories: "47 kcal",
-        carbs: "11,8g",
-        protein: "0,9g",
-        fat: "0,1g",
-        fiber: "2,4g",
-        potassium: "181mg",
-        iron: "0,1mg",
-        water: "86%",
-        sodium: "0mg",
-        vitaminA: "11mcg",
-        vitaminC: "53mg"
-      }
-    },
-    {
-      id: 202,
-      type: "recipe",
-      status: "Pendente de Aprovação",
-      author: "Aluno Demo",
-      createdAt: getToday(),
-      title: "Creme de batata doce",
-      payload: {
-        foodId: 2,
-        title: "Creme de batata doce",
-        difficulty: "Fácil",
-        prepTime: "20 min",
-        portions: "10",
-        photo: "",
-        ingredients: "Batata doce cozida, leite, sal e cheiro verde. Qnd desejar, adicione azeite.",
-        preparation: "Amasse a batata doce, misture tudo e mexa ate formar um creme homogêneo."
-      }
-    }
-  ]
+  // Preenchidos a partir do banco JSON (db.js) quando a página abre
+  products: [],
+  recipes: [],
+  submissions: [],
+  history: []
 };
 
 document.addEventListener("DOMContentLoaded", initNutriSanta);
 
-function initNutriSanta() {
+/* =========================
+   BANCO DE DADOS (JSON)
+========================= */
+
+/** Copia os dados que vieram do banco para o state da tela. */
+function applyDatabase(data) {
+  state.products = data.products || [];
+  state.recipes = data.recipes || [];
+  state.submissions = data.submissions || [];
+  state.history = data.history || [];
+}
+
+/** Grava o state atual no banco. Deve ser chamada depois de toda alteração. */
+function persist() {
+  const saved = NutriDB.saveAll({
+    products: state.products,
+    recipes: state.recipes,
+    submissions: state.submissions,
+    history: state.history
+  });
+
+  if (!saved) {
+    showToast("Não foi possível salvar: o armazenamento do navegador está cheio (fotos grandes?).");
+  }
+}
+
+/** Registra no histórico quem fez o quê (regras RN04 e RN07 da documentação). */
+function logHistory(action, targetType, title, details = "") {
+  state.history.unshift({
+    id: Date.now(),
+    action,
+    targetType,
+    title,
+    details,
+    author: authorName(),
+    date: new Date().toISOString()
+  });
+}
+
+function bindDatabaseTools() {
+  const resetButton = $("#resetDbButton");
+
+  if (resetButton) {
+    resetButton.addEventListener("click", async () => {
+      const confirmed = window.confirm(
+        "Isso apaga as alterações feitas neste navegador e volta aos dados dos arquivos da pasta data. Continuar?"
+      );
+
+      if (!confirmed) return;
+
+      applyDatabase(await NutriDB.reset());
+      renderAll();
+      showToast("Banco restaurado para os dados originais.");
+    });
+  }
+}
+
+async function initNutriSanta() {
+  // A página pública só lê os arquivos /data (conteúdo publicado).
+  // A área interna usa o banco no navegador, que começa copiando esses arquivos.
+  applyDatabase(await NutriDB.init({ readOnly: isClientPublicPage() }));
+
+  bindDatabaseTools();
   bindLogin();
   bindNavigation();
   bindForms();
@@ -277,9 +185,19 @@ function bindLogin() {
   const loginForm = $("#loginForm");
 
   if (loginForm) {
-    loginForm.addEventListener("submit", (event) => {
+    loginForm.addEventListener("submit", async (event) => {
       event.preventDefault();
-      login(state.selectedLoginRole);
+      const error = $("#loginError");
+      const user = await authenticate($("#loginEmail").value, $("#loginPassword").value);
+
+      if (!user) {
+        if (error) error.textContent = "E-mail ou senha incorretos.";
+        return;
+      }
+
+      if (error) error.textContent = "";
+      $("#loginPassword").value = "";
+      login(user.role, user);
     });
   }
 
@@ -290,14 +208,17 @@ function bindLogin() {
   }
 }
 
-function login(role) {
+function login(role, user) {
   state.role = role;
+  state.userName = user ? user.name : "";
 
   showScreen("appView");
   applyRBAC();
   updateUserBadge();
 
   if (isAdmin()) {
+    const waiting = state.submissions.filter((item) => item.status === "Pendente de Aprovação").length;
+    if (waiting) showToast(`Você tem ${waiting} envio(s) aguardando revisão.`);
     showView("reviewView");
   } else {
     showView("dashboardView");
@@ -308,6 +229,7 @@ function login(role) {
 }
 
 function logout() {
+  state.userName = "";
   state.role = "student";
   state.selectedLoginRole = "student";
 
@@ -357,7 +279,7 @@ function updateUserBadge() {
   const label = roleLabels[state.role] || "Aluno";
 
   if ($("#sidebarAvatar")) $("#sidebarAvatar").textContent = label.charAt(0);
-  if ($("#sidebarUserName")) $("#sidebarUserName").textContent = `${label} Demo`;
+  if ($("#sidebarUserName")) $("#sidebarUserName").textContent = state.userName || label;
   if ($("#sidebarUserRole")) $("#sidebarUserRole").textContent = label;
 }
 
@@ -472,6 +394,8 @@ function bindFilters() {
 }
 
 function renderAll() {
+  renderReturned();
+  renderHistory();
   renderDashboard();
   renderReviewList();
   renderRecipeFoodOptions();
@@ -604,7 +528,8 @@ function bindForms() {
     });
 
     productForm.addEventListener("reset", (event) => {
-      window.setTimeout(() => clearFormImages(event.currentTarget), 0);
+      const form = event.currentTarget;
+      window.setTimeout(() => clearFormImages(form), 0);
     });
   }
 
@@ -627,7 +552,8 @@ function bindForms() {
     });
 
     recipeForm.addEventListener("reset", (event) => {
-      window.setTimeout(() => clearFormImages(event.currentTarget), 0);
+      const form = event.currentTarget;
+      window.setTimeout(() => clearFormImages(form), 0);
     });
   }
 }
@@ -641,11 +567,14 @@ function createSubmission(type, title, payload) {
     id: Date.now(),
     type,
     status: "Pendente de Aprovação",
-    author: roleLabels[state.role] || "Usuário",
+    author: authorName(),
     createdAt: getToday(),
     title,
     payload
   });
+
+  logHistory("Envio criado", type === "product" ? "Produto" : "Receita", title);
+  persist();
 
   renderAll();
 }
@@ -752,6 +681,10 @@ function renderReviewList() {
         </div>
 
         <div class="review-actions">
+          <button class="btn btn-ghost btn-sm" type="button" data-view-submission="${submission.id}">
+            Ver detalhes
+          </button>
+
           <button class="btn btn-secondary btn-sm" type="button" data-edit-submission="${submission.id}">
             <svg><use href="#i-edit"></use></svg>
             Editar
@@ -760,6 +693,10 @@ function renderReviewList() {
           <button class="btn btn-primary btn-sm" type="button" data-approve-submission="${submission.id}">
             <svg><use href="#i-check"></use></svg>
             Aprovar
+          </button>
+
+          <button class="btn btn-warning btn-sm" type="button" data-return-submission="${submission.id}">
+            Devolver
           </button>
         </div>
       </article>
@@ -770,6 +707,14 @@ function renderReviewList() {
     button.addEventListener("click", () => {
       openEditModal(Number(button.dataset.editSubmission));
     });
+  });
+
+  $$("[data-view-submission]").forEach((button) => {
+    button.addEventListener("click", () => openViewModal(Number(button.dataset.viewSubmission)));
+  });
+
+  $$("[data-return-submission]").forEach((button) => {
+    button.addEventListener("click", () => returnSubmission(Number(button.dataset.returnSubmission)));
   });
 
   $$("[data-approve-submission]").forEach((button) => {
@@ -864,6 +809,8 @@ function productEditForm(data) {
         ${inputField("Peso médio", "weight", data.weight, "Ex: 100g")}
         ${fileField("Foto do alimento", "photo", data.photo, "editProductPhotoData", "editProductPhotoPreview")}
         ${textareaField("Descrição", "description", data.description, "Descrição do alimento", "span-2")}
+        ${textareaField("Fonte dos dados nutricionais", "source", data.source, "Ex: TACO, 4ª edição", "span-2")}
+        ${textareaField("Alérgenos / avisos", "allergens", data.allergens, "Ex: Não contém alérgenos conhecidos", "span-2")}
       </div>
 
       <div class="form-section">
@@ -917,6 +864,7 @@ function recipeEditForm(data, flags) {
         ${fileField("Foto da receita", "photo", data.photo, "editRecipePhotoData", "editRecipePhotoPreview", "")}
         ${textareaField("Ingredientes", "ingredients", data.ingredients, "Liste os ingredientes", "span-2")}
         ${textareaField("Modo de preparo", "preparation", data.preparation, "Descreva o preparo", "span-2")}
+        ${textareaField("Alérgenos / avisos", "allergens", data.allergens, "Ex: Contém ovos e glúten", "span-2")}
       </div>
 
       <div class="form-actions">
@@ -1047,9 +995,21 @@ function saveModalEdition() {
 
   submission.payload = payload;
 
+  if (submission.status === "Devolvido") {
+    submission.status = "Pendente de Aprovação";
+    submission.reason = "";
+  }
+
   submission.title = submission.type === "product"
     ? (payload.name || "Produto sem título")
     : (payload.title || "Receita sem título");
+
+  logHistory(
+    "Editado na revisão",
+    submission.type === "product" ? "Produto" : "Receita",
+    submission.title
+  );
+  persist();
 
   closeModal();
   renderAll();
@@ -1089,6 +1049,13 @@ function approveSubmission(id) {
 
   state.submissions.splice(index, 1);
 
+  logHistory(
+    "Aprovado",
+    submission.type === "product" ? "Produto" : "Receita",
+    submission.title
+  );
+  persist();
+
   renderAll();
   showToast("Conteúdo aprovado e publicado.");
 }
@@ -1101,6 +1068,18 @@ function bindModal() {
 
     if (closeTarget) {
       closeModal();
+    }
+
+    if (event.target.closest && event.target.closest("[data-confirm-return]")) {
+      confirmReturn();
+    }
+
+    const viewAction = event.target.closest ? event.target.closest("[data-view-action]") : null;
+    if (viewAction) {
+      const id = state.viewingSubmissionId;
+      closeModal();
+      if (viewAction.dataset.viewAction === "approve") approveSubmission(id);
+      if (viewAction.dataset.viewAction === "return") returnSubmission(id);
     }
   });
 
@@ -1118,7 +1097,14 @@ function closeModal() {
     modal.classList.add("hidden");
   }
 
+  const returnModal = $("#returnModal");
+  if (returnModal) returnModal.classList.add("hidden");
+
+  const viewModal = $("#viewModal");
+  if (viewModal) viewModal.classList.add("hidden");
+
   state.editingSubmissionId = null;
+  state.returningSubmissionId = null;
 }
 
 function bindTraceability() {
@@ -1387,6 +1373,14 @@ function saveTraceability() {
 
   const mode = state.traceabilityMode;
 
+  logHistory(
+    mode === "add" ? "Rastreabilidade adicionada" : "Rastreabilidade editada",
+    "Produto",
+    product.name,
+    `Lote ${product.batch || "—"} · ${product.supplier || "—"}`
+  );
+  persist();
+
   renderAll();
 
   if (mode === "add") {
@@ -1477,6 +1471,7 @@ function renderRecipeCard(recipe) {
 
           <p><strong>Preparo</strong></p>
           <pre>${escapeHTML(recipe.preparation || "Não informado.")}</pre>
+          <p><strong>Alérgenos:</strong> ${escapeHTML(recipe.allergens || "Não informado.")}</p>
         </details>
       </div>
     </article>
@@ -1510,9 +1505,10 @@ function renderClientProductList() {
   }
 
   updateClientCategoryTabs();
+  setupClientFilters();
 
   const products = state.products.filter((product) => {
-    return product.category === state.clientCategory;
+    return product.category === state.clientCategory && clientFilterMatch(product);
   });
 
   if (!products.length) {
@@ -1528,11 +1524,13 @@ function renderClientProductList() {
     <article class="qr-card ${originClass(product)}" data-client-detail="${product.id}">
       <div class="qr-card-main">
         <div class="qr-visual" aria-hidden="true">
-          <svg><use href="#i-qr"></use></svg>
+          ${qrSvg(publicUrl(product.id))}
         </div>
 
         <div>
           <span class="badge">${escapeHTML(product.category || "Categoria")}</span>
+          ${expiryBadge(product)}
+          <button class="fav-btn" type="button" data-fav="${product.id}" aria-label="Favoritar ${escapeAttr(product.name)}" aria-pressed="${isFavorite(product.id)}">${isFavorite(product.id) ? "♥" : "♡"}</button>
           <h3>${escapeHTML(product.name)}</h3>
           <p>Toque para abrir as informações do QR Code deste alimento.</p>
         </div>
@@ -1548,6 +1546,7 @@ function renderClientProductList() {
       <small class="qr-public-link">cliente.html?produto=${product.id}</small>
     </article>
   `).join("");
+  bindFavoriteButtons(list);
 
   $$("[data-client-detail]").forEach((card) => {
     card.addEventListener("click", () => {
@@ -1653,6 +1652,7 @@ function renderClientView() {
   if ($("#clientCategory")) $("#clientCategory").textContent = product.category || "Categoria";
   if ($("#clientTitle")) $("#clientTitle").textContent = product.name || "Alimento";
   if ($("#clientDescription")) $("#clientDescription").textContent = product.description || "Descrição ainda não informada.";
+  renderClientExtra(product);
 
   const nutrition = [
     ["Valor energético", product.calories],
@@ -1844,4 +1844,296 @@ function escapeHTML(value) {
 
 function escapeAttr(value) {
   return escapeHTML(value).replace(/`/g, "&#096;");
+}
+
+
+/* =========================
+   LOGIN, QR CODE E VALIDADE
+========================= */
+
+function authorName() {
+  return `${state.userName || "Usuário"} (${roleLabels[state.role] || "-"})`;
+}
+
+async function sha256(text) {
+  const buffer = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buffer)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/** Confere e-mail e senha (hash SHA-256) contra data/usuarios.json. */
+async function authenticate(email, password) {
+  try {
+    const response = await fetch("data/usuarios.json", { cache: "no-store" });
+    const users = await response.json();
+    const hash = await sha256(password);
+    const mail = email.trim().toLowerCase();
+    return users.find((u) => u.email.toLowerCase() === mail && u.passwordHash === hash) || null;
+  } catch (error) {
+    return null;
+  }
+}
+
+function publicUrl(id) {
+  const url = new URL(window.location.href);
+  url.pathname = url.pathname.replace(/[^/]*$/, "cliente.html");
+  url.search = `?produto=${id}`;
+  url.hash = "";
+  return url.href;
+}
+
+function qrSvg(text) {
+  if (typeof qrcode !== "function") return "";
+  const qr = qrcode(0, "M");
+  qr.addData(text);
+  qr.make();
+  return qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+}
+
+function validityStatus(date) {
+  if (!date) return "";
+  const days = Math.ceil((new Date(`${date}T23:59:59`) - new Date()) / 86400000);
+  if (days < 0) return "Vencido";
+  if (days <= 3) return `Vence em ${days} dia(s)`;
+  return "Dentro da validade";
+}
+
+function renderClientExtra(product) {
+  const box = $("#clientExtra");
+  if (!box) return;
+  const url = publicUrl(product.id);
+  const status = validityStatus(product.validity);
+  let seals = $("#clientBadges");
+  if (!seals && $("#clientTitle")) {
+    seals = document.createElement("div");
+    seals.id = "clientBadges";
+    $("#clientTitle").before(seals);
+  }
+  if (seals) {
+    const tone = status === "Vencido" ? "danger" : status.startsWith("Vence") ? "warn" : "";
+    seals.innerHTML = `<span class="badge">Origem: ${escapeHTML(product.marketOrigin || "não informada")}</span>
+      <span class="badge ${tone}">Validade: ${escapeHTML(status || "não informada")}</span>`;
+  }
+  box.innerHTML = `
+    <div class="trace-card">
+      <p><strong>Fonte dos dados:</strong> ${escapeHTML(product.source || "Não informada.")}</p>
+      <p><strong>Alérgenos:</strong> ${escapeHTML(product.allergens || "Não informado.")}</p>
+      ${status ? `<p><strong>Situação da validade:</strong> ${escapeHTML(status)}</p>` : ""}
+      <div class="qr-real">${qrSvg(url)}</div>
+      <a class="btn btn-ghost" download="qr-${product.id}.svg" href="data:image/svg+xml;charset=utf-8,${encodeURIComponent(qrSvg(url))}">Baixar QR Code (SVG)</a>
+      <small class="qr-public-link">${escapeHTML(url)}</small>
+    </div>`;
+}
+
+
+/* =========================
+   DEVOLUÇÃO E HISTÓRICO
+========================= */
+
+/** Professor/Sonda devolve o envio ao aluno: abre o painel para escrever o motivo. */
+function returnSubmission(id) {
+  const submission = state.submissions.find((item) => item.id === id);
+  const modal = $("#returnModal");
+  if (!submission || !modal) return;
+
+  state.returningSubmissionId = id;
+  $("#returnModalTitle").textContent = `Devolver: ${submission.title}`;
+  $("#returnReason").value = "";
+  $("#returnError").textContent = "";
+  modal.classList.remove("hidden");
+  $("#returnReason").focus();
+}
+
+function confirmReturn() {
+  const submission = state.submissions.find((item) => item.id === state.returningSubmissionId);
+  const reason = ($("#returnReason").value || "").trim();
+
+  if (!submission) return;
+
+  if (!reason) {
+    $("#returnError").textContent = "Escreva o motivo para devolver ao aluno.";
+    $("#returnReason").focus();
+    return;
+  }
+
+  submission.status = "Devolvido";
+  submission.reason = reason;
+  logHistory("Devolvido", submission.type === "product" ? "Produto" : "Receita", submission.title, reason);
+  persist();
+  closeModal();
+  renderAll();
+  showToast("Envio devolvido ao aluno.");
+}
+
+/** Painel do aluno: passo a passo + status dos seus envios (Pendente / Devolvido). */
+function renderReturned() {
+  const dash = $("#dashboardView");
+  if (!dash) return;
+
+  let panel = $("#returnedPanel");
+  if (!panel) {
+    panel = document.createElement("section");
+    panel.id = "returnedPanel";
+    const heading = $(".page-heading", dash);
+    if (heading) heading.after(panel); else dash.prepend(panel);
+  }
+
+  if (!isStudent()) {
+    panel.innerHTML = "";
+    return;
+  }
+
+  const mine = state.submissions.filter((item) => (item.author || "").includes(state.userName || "\u0000"));
+  const rows = mine.map((item) => {
+    const returned = item.status === "Devolvido";
+    return `<p><span class="badge ${returned ? "warn" : "pending"}">${returned ? "Devolvido" : "Pendente"}</span>
+      <strong>${escapeHTML(item.title)}</strong>
+      ${returned ? `— ${escapeHTML(item.reason || "Sem motivo informado.")}
+        <button class="btn btn-secondary btn-sm" type="button" data-fix-submission="${item.id}">Corrigir e reenviar</button>` : "— aguardando o professor"}</p>`;
+  }).join("");
+
+  panel.innerHTML = `
+    <div class="trace-card">
+      <h3>Como enviar um conteúdo</h3>
+      <p><strong>1.</strong> Cadastre o alimento ou a receita &nbsp; <strong>2.</strong> Aguarde a revisão do professor &nbsp; <strong>3.</strong> Se for devolvido, corrija e reenvie.</p>
+      <h3>Meus envios</h3>
+      ${rows || "<p>Você ainda não tem envios em andamento. Os aprovados aparecem no catálogo.</p>"}
+    </div>`;
+
+  $$("[data-fix-submission]", panel).forEach((button) => {
+    button.addEventListener("click", () => openEditModal(Number(button.dataset.fixSubmission)));
+  });
+}
+
+/** Lista do histórico de ações para Professor e Sonda (fim da tela de Revisão). */
+function renderHistory() {
+  const view = $("#reviewView");
+  if (!view) return;
+
+  let panel = $("#historyPanel");
+  if (!panel) {
+    panel = document.createElement("section");
+    panel.id = "historyPanel";
+    view.appendChild(panel);
+  }
+
+  const rows = state.history.slice(0, 30).map((item) => `
+    <p><small>${escapeHTML(new Date(item.date).toLocaleString("pt-BR"))}</small> —
+      <strong>${escapeHTML(item.action)}</strong>: ${escapeHTML(item.title)}
+      <small>(${escapeHTML(item.author)})</small>${item.details ? ` <small>— ${escapeHTML(item.details)}</small>` : ""}</p>`).join("");
+
+  panel.innerHTML = `<div class="trace-card"><h3>Histórico de ações</h3>${rows || "<p>Nenhuma ação registrada ainda.</p>"}</div>`;
+}
+
+
+/** Se uma foto não carregar, troca por uma imagem padrão (evita o ícone de imagem quebrada). */
+document.addEventListener("error", (event) => {
+  const img = event.target;
+  if (!img || img.tagName !== "IMG" || img.dataset.fallback) return;
+  img.dataset.fallback = "1";
+  img.src = "images/sem-foto.svg";
+}, true);
+
+
+/* =========================
+   FILTROS E FAVORITOS (CLIENTE)
+========================= */
+
+function getFavorites() {
+  try { return JSON.parse(localStorage.getItem("nutrisanta:favorites")) || []; } catch (error) { return []; }
+}
+
+function isFavorite(id) {
+  return getFavorites().includes(Number(id));
+}
+
+function toggleFavorite(id) {
+  const favs = getFavorites();
+  const n = Number(id);
+  const next = favs.includes(n) ? favs.filter((x) => x !== n) : [...favs, n];
+  try { localStorage.setItem("nutrisanta:favorites", JSON.stringify(next)); } catch (error) { /* sem armazenamento */ }
+}
+
+function bindFavoriteButtons(list) {
+  $$("[data-fav]", list).forEach((button) => {
+    button.addEventListener("click", (event) => {
+      event.stopPropagation();
+      toggleFavorite(button.dataset.fav);
+      renderClientProductList();
+    });
+  });
+}
+
+function expiryBadge(product) {
+  const status = validityStatus(product.validity);
+  if (status === "Vencido") return '<span class="badge danger">Vencido</span>';
+  if (status.startsWith("Vence")) return `<span class="badge warn">${escapeHTML(status)}</span>`;
+  return "";
+}
+
+function clientFilterMatch(product) {
+  const origin = $("#clientOriginFilter") ? $("#clientOriginFilter").value : "all";
+  const onlyFavs = $("#clientFavOnly") ? $("#clientFavOnly").checked : false;
+  if (origin !== "all" && (product.marketOrigin || "") !== origin) return false;
+  if (onlyFavs && !isFavorite(product.id)) return false;
+  return true;
+}
+
+function setupClientFilters() {
+  const select = $("#clientOriginFilter");
+  if (!select) return;
+
+  const current = select.value || "all";
+  const origins = [...new Set(state.products.map((p) => p.marketOrigin).filter(Boolean))].sort();
+  select.innerHTML = `<option value="all">Todas as origens</option>` +
+    origins.map((o) => `<option value="${escapeAttr(o)}">${escapeHTML(o)}</option>`).join("");
+  select.value = origins.includes(current) ? current : "all";
+
+  if (!select.dataset.bound) {
+    select.dataset.bound = "1";
+    select.addEventListener("change", renderClientProductList);
+    $("#clientFavOnly").addEventListener("change", renderClientProductList);
+  }
+}
+
+
+/* =========================
+   VER DETALHES DO ENVIO (SOMENTE LEITURA)
+========================= */
+
+const SUBMISSION_LABELS = {
+  name: "Nome", title: "Título", category: "Categoria", origin: "Tipo de origem", weight: "Porção",
+  description: "Descrição", source: "Fonte dos dados nutricionais", allergens: "Alérgenos / avisos",
+  calories: "Calorias", carbs: "Carboidratos", protein: "Proteínas", fat: "Gorduras", fiber: "Fibras",
+  potassium: "Potássio", iron: "Ferro", water: "Água", sodium: "Sódio", vitaminA: "Vitamina A", vitaminC: "Vitamina C",
+  foodId: "Alimento relacionado", difficulty: "Dificuldade", prepTime: "Tempo de preparo", portions: "Porções",
+  ingredients: "Ingredientes", preparation: "Modo de preparo"
+};
+
+function openViewModal(id) {
+  const submission = state.submissions.find((item) => item.id === id);
+  const modal = $("#viewModal");
+  if (!submission || !modal) return;
+
+  const payload = submission.payload || {};
+  const rows = Object.keys(SUBMISSION_LABELS).filter((key) => key in payload || key === "allergens" || key === "source").map((key) => {
+    let value = payload[key];
+    if (key === "foodId") {
+      const food = getProduct(Number(value));
+      value = food ? food.name : value;
+    }
+    if (submission.type === "recipe" && ["name", "category", "origin", "weight", "source", "calories", "carbs", "protein", "fat", "fiber", "potassium", "iron", "water", "sodium", "vitaminA", "vitaminC", "description"].includes(key)) return "";
+    if (submission.type === "product" && ["title", "foodId", "difficulty", "prepTime", "portions", "ingredients", "preparation"].includes(key)) return "";
+    return `<p><strong>${escapeHTML(SUBMISSION_LABELS[key])}:</strong> ${escapeHTML(value ? String(value) : "Não informado")}</p>`;
+  }).join("");
+
+  const photo = payload.photo && !String(payload.photo).startsWith("javascript:")
+    ? `<img src="${escapeAttr(payload.photo)}" alt="Foto enviada pelo aluno" style="max-width:100%;border-radius:12px;margin-bottom:12px" />`
+    : "<p><em>Sem foto enviada.</em></p>";
+
+  state.viewingSubmissionId = id;
+  $("#viewModalTitle").textContent = submission.title || "Envio";
+  $("#viewModalBody").innerHTML = `
+    <p><small>Enviado por ${escapeHTML(submission.author)} em ${escapeHTML(submission.createdAt)}.</small></p>
+    ${photo}${rows}`;
+  modal.classList.remove("hidden");
 }

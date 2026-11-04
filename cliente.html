@@ -11,6 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
+  <script src="db.js" defer></script>
+  <script src="vendor/qrcode.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 
@@ -130,9 +132,7 @@
         <div class="page-heading compact-heading">
           <span class="eyebrow">QR Code NutriSanta</span>
           <h1>QR Codes por categoria</h1>
-          <p>
-            O cliente acessa somente esta área externa. No GitHub Pages, o QR Code deve apontar para cliente.html?produto=ID, sem abrir login, dashboard ou abas internas.
-          </p>
+          <p>Escaneou o QR Code? Aqui você descobre de onde vem seu alimento, seus valores nutricionais, a validade e receitas. Escolha uma categoria abaixo.</p>
         </div>
 
         <nav class="client-category-tabs" aria-label="Categorias de alimentos no mercado">
@@ -151,6 +151,13 @@
             <span data-client-category-count>0 itens</span>
           </button>
         </nav>
+
+        <div class="client-filters">
+          <label>Origem
+            <select id="clientOriginFilter" class="form-select"><option value="all">Todas as origens</option></select>
+          </label>
+          <label class="client-fav-toggle"><input id="clientFavOnly" type="checkbox" /> Só meus favoritos ♥</label>
+        </div>
 
         <div id="clientProductList" class="client-product-grid"></div>
       </section>
@@ -179,6 +186,7 @@
         <section id="clientInfoPanel" class="client-panel active">
           <div id="clientNutrition" class="nutrition-grid"></div>
           <div id="clientTraceability" class="trace-card"></div>
+          <div id="clientExtra"></div>
         </section>
 
         <section id="clientRecipesPanel" class="client-panel">
