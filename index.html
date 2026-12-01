@@ -12,6 +12,7 @@
 
   <link rel="stylesheet" href="styles.css" />
   <script src="db.js" defer></script>
+  <script src="imagens.js" defer></script>
   <script src="vendor/qrcode.js" defer></script>
   <script src="app.js" defer></script>
 </head>
@@ -227,6 +228,11 @@
       </nav>
 
       <div class="sidebar-footer">
+
+                <button type="button" id="connectImagesButton" class="nav-item" title="Escolha a pasta do projeto para salvar as fotos em images/uploads/">
+          <svg><use href="#i-image"></use></svg>
+          <span>Conectar pasta de imagens</span>
+        </button>
 
         <button type="button" id="resetDbButton" class="nav-item" data-only="admin">
           <svg><use href="#i-upload"></use></svg>

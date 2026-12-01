@@ -21,7 +21,7 @@
 const NutriDB = (() => {
   // Se você mudar a estrutura dos JSONs, aumente este número:
   // todo mundo volta a carregar os arquivos de /data.
-  const VERSION = "3";
+  const VERSION = "8";
   const PREFIX = "nutrisanta:";
 
   // nome interno no código  ->  nome do arquivo em /data

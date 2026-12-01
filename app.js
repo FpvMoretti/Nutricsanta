@@ -98,6 +98,7 @@ async function initNutriSanta() {
   applyDatabase(await NutriDB.init({ readOnly: isClientPublicPage() }));
 
   bindDatabaseTools();
+  bindImageFolderButton();
   bindLogin();
   bindNavigation();
   bindForms();
@@ -471,6 +472,11 @@ function renderItemsGrid() {
           <svg><use href="#i-qr"></use></svg>
           Ver QR
         </button>
+
+        <button class="btn btn-secondary btn-sm" type="button" data-download-table="${product.id}">
+          <svg><use href="#i-image"></use></svg>
+          Baixar tabela
+        </button>
       </div>
     </article>
   `).join("");
@@ -478,6 +484,12 @@ function renderItemsGrid() {
   $$("[data-open-client]").forEach((button) => {
     button.addEventListener("click", () => {
       openClientView(Number(button.dataset.openClient), "app");
+    });
+  });
+
+  $$("[data-download-table]").forEach((button) => {
+    button.addEventListener("click", () => {
+      downloadProductTable(getProduct(Number(button.dataset.downloadTable)));
     });
   });
 }
@@ -496,7 +508,7 @@ function renderProductMedia(product, className = "item-photo") {
     return `
       <img
         class="${className}"
-        src="${escapeAttr(product.photo)}"
+        src="${escapeAttr(NutriImages.url(product.photo))}"
         alt="Foto de ${escapeAttr(product.name || "alimento")}"
       />
     `;
@@ -585,7 +597,7 @@ function bindImageInputs(scope = document) {
   });
 }
 
-function handleImageInput(event) {
+async function handleImageInput(event) {
   const input = event.currentTarget;
   const file = input.files && input.files[0];
 
@@ -597,23 +609,76 @@ function handleImageInput(event) {
 
   if (!file) return;
 
-  const reader = new FileReader();
+  try {
+    // Salva a foto como arquivo em images/uploads/ e guarda só o caminho no banco.
+    const saved = await NutriImages.save(file);
 
-  reader.onload = () => {
     if (hiddenInput) {
-      hiddenInput.value = reader.result;
+      hiddenInput.value = saved.path;
     }
 
     if (preview) {
       preview.innerHTML = `
-        <img src="${reader.result}" alt="Prévia da imagem selecionada" />
+        <img src="${escapeAttr(saved.url)}" alt="Prévia da imagem selecionada" />
       `;
 
       preview.classList.remove("hidden");
     }
+
+    showToast(
+      saved.mode === "folder"
+        ? "Foto salva em images/uploads/."
+        : "Foto baixada: coloque o arquivo na pasta images/uploads/ do projeto antes do commit."
+    );
+  } catch (error) {
+    console.warn(error);
+    input.value = "";
+    showToast("Não foi possível processar essa imagem. Tente outro arquivo.");
+  }
+}
+
+function bindImageFolderButton() {
+  const button = $("#connectImagesButton");
+
+  if (!button) return;
+
+  const label = $("span", button);
+
+  const refresh = () => {
+    if (!NutriImages.folderSupported()) {
+      button.title = "Seu navegador não permite gravar na pasta: as fotos serão baixadas.";
+      if (label) label.textContent = "Fotos: modo download";
+      return;
+    }
+
+    const connected = NutriImages.isConnected();
+    button.classList.toggle("active", connected);
+    if (label) label.textContent = connected ? "Pasta de imagens conectada" : "Conectar pasta de imagens";
   };
 
-  reader.readAsDataURL(file);
+  button.addEventListener("click", async () => {
+    if (!NutriImages.folderSupported()) {
+      showToast("Use Chrome ou Edge para gravar direto na pasta. Neste navegador, as fotos serão baixadas.");
+      return;
+    }
+
+    try {
+      await NutriImages.connectFolder();
+      showToast("Pasta conectada. As próximas fotos serão salvas em images/uploads/.");
+    } catch (error) {
+      if (error && error.name === "AbortError") return;
+      showToast(
+        error && error.message === "not-project"
+          ? "Escolha a pasta raiz do projeto (a que contém o index.html)."
+          : "Não foi possível conectar a pasta."
+      );
+    }
+
+    refresh();
+  });
+
+  NutriImages.restore().then(refresh);
+  refresh();
 }
 
 function clearFormImages(form) {
@@ -958,7 +1023,7 @@ function fileField(label, name, value, targetId, previewId, extraClass = "span-2
       />
 
       <div id="${escapeAttr(previewId)}" class="image-preview ${value ? "" : "hidden"}">
-        ${value ? `<img src="${escapeAttr(value)}" alt="Prévia da imagem atual" />` : ""}
+        ${value ? `<img src="${escapeAttr(NutriImages.url(value))}" alt="Prévia da imagem atual" />` : ""}
       </div>
     </div>
   `;
@@ -1448,7 +1513,7 @@ function renderRecipeCard(recipe) {
       <div class="recipe-photo">
         ${
           recipe.photo
-            ? `<img src="${escapeAttr(recipe.photo)}" alt="Foto de ${escapeAttr(recipe.title)}" />`
+            ? `<img src="${escapeAttr(NutriImages.url(recipe.photo))}" alt="Foto de ${escapeAttr(recipe.title)}" />`
             : `<svg><use href="#i-book"></use></svg>`
         }
       </div>
@@ -1638,23 +1703,9 @@ function updateClientReturnButton() {
   `;
 }
 
-function renderClientView() {
-  const product = getProduct(state.clientProductId) || state.products[0];
-
-  setClientOriginClass(product.origin || "tree");
-
-  if ($("#clientPhoto")) {
-    $("#clientPhoto").innerHTML = product.photo
-      ? `<img src="${escapeAttr(product.photo)}" alt="Foto de ${escapeAttr(product.name)}" />`
-      : `<svg><use href="#i-image"></use></svg>`;
-  }
-
-  if ($("#clientCategory")) $("#clientCategory").textContent = product.category || "Categoria";
-  if ($("#clientTitle")) $("#clientTitle").textContent = product.name || "Alimento";
-  if ($("#clientDescription")) $("#clientDescription").textContent = product.description || "Descrição ainda não informada.";
-  renderClientExtra(product);
-
-  const nutrition = [
+/** Linhas da tabela nutricional (usadas na tela e na imagem PNG). */
+function nutritionRows(product) {
+  return [
     ["Valor energético", product.calories],
     ["Carboidratos", product.carbs],
     ["Proteínas", product.protein],
@@ -1667,6 +1718,56 @@ function renderClientView() {
     ["Vitamina A", product.vitaminA],
     ["Vitamina C", product.vitaminC]
   ];
+}
+
+/** Baixa a tabela nutricional do alimento como imagem PNG. */
+async function downloadProductTable(product) {
+  if (!product) return;
+
+  const footerLines = [];
+  if (product.source) footerLines.push(`Fonte dos dados: ${product.source}`);
+  if (product.batch || product.validity) {
+    footerLines.push(
+      [
+        product.batch ? `Lote: ${product.batch}` : "",
+        product.validity ? `Validade: ${formatDate(product.validity)}` : ""
+      ].filter(Boolean).join("  ·  ")
+    );
+  }
+
+  try {
+    await NutriImages.downloadNutritionTable({
+      title: product.name,
+      category: product.category,
+      portion: product.weight,
+      rows: nutritionRows(product),
+      photo: product.photo,
+      footerLines
+    });
+    showToast("Tabela nutricional baixada como imagem (PNG).");
+  } catch (error) {
+    console.warn(error);
+    showToast("Não foi possível gerar a imagem da tabela.");
+  }
+}
+
+function renderClientView() {
+  const product = getProduct(state.clientProductId) || state.products[0];
+
+  setClientOriginClass(product.origin || "tree");
+
+  if ($("#clientPhoto")) {
+    $("#clientPhoto").innerHTML = product.photo
+      ? `<img src="${escapeAttr(NutriImages.url(product.photo))}" alt="Foto de ${escapeAttr(product.name)}" />`
+      : `<svg><use href="#i-image"></use></svg>`;
+  }
+
+  if ($("#clientCategory")) $("#clientCategory").textContent = product.category || "Categoria";
+  if ($("#clientTitle")) $("#clientTitle").textContent = product.name || "Alimento";
+  if ($("#clientDescription")) $("#clientDescription").textContent = product.description || "Descrição ainda não informada.";
+  renderClientExtra(product);
+
+  const nutrition = nutritionRows(product);
 
   if ($("#clientNutrition")) {
     $("#clientNutrition").innerHTML = nutrition.map(([label, value]) => `
@@ -1920,8 +2021,12 @@ function renderClientExtra(product) {
       ${status ? `<p><strong>Situação da validade:</strong> ${escapeHTML(status)}</p>` : ""}
       <div class="qr-real">${qrSvg(url)}</div>
       <a class="btn btn-ghost" download="qr-${product.id}.svg" href="data:image/svg+xml;charset=utf-8,${encodeURIComponent(qrSvg(url))}">Baixar QR Code (SVG)</a>
+      <button class="btn btn-ghost" type="button" id="downloadTableButton">Baixar tabela nutricional (PNG)</button>
       <small class="qr-public-link">${escapeHTML(url)}</small>
     </div>`;
+
+  const tableButton = $("#downloadTableButton");
+  if (tableButton) tableButton.addEventListener("click", () => downloadProductTable(product));
 }
 
 
@@ -2127,7 +2232,7 @@ function openViewModal(id) {
   }).join("");
 
   const photo = payload.photo && !String(payload.photo).startsWith("javascript:")
-    ? `<img src="${escapeAttr(payload.photo)}" alt="Foto enviada pelo aluno" style="max-width:100%;border-radius:12px;margin-bottom:12px" />`
+    ? `<img src="${escapeAttr(NutriImages.url(payload.photo))}" alt="Foto enviada pelo aluno" style="max-width:100%;border-radius:12px;margin-bottom:12px" />`
     : "<p><em>Sem foto enviada.</em></p>";
 
   state.viewingSubmissionId = id;
